@@ -2,7 +2,13 @@
 
 A hands-on workbook for [the lesson](../../phases/00-setup-and-tooling/10-terminal-and-shell/docs/en.md), adapted for **Windows 11 + Git Bash**, with WSL Ubuntu for the `tmux` part.
 
-**Progress:** Mission 1 done (2026-11-24). **Next:** Mission 2, starting with the prediction for `py make_fake_log.py --epochs 10 > run.log`.
+**Progress:** Mission 1 done (2026-11-24). Missions 3 and 4 done (2026-11-26). **Next:** Mission 5, starting with a prediction about what happens to a countdown after detaching from `tmux`. Mission 2 completion is not recorded here.
+
+**Latest session:** On macOS with zsh, use `python3`. From the repository root, the exercise folder is `learning-artifacts/00-10-terminal-and-shell`. Adapt the Windows commands below for the current machine.
+
+**Mission 3 checkpoint (2026-11-26):** Completed challenges 3a–3e interactively. Learner reported 100 loss lines, 20 warnings, a 100-line `losses.txt`, the lowest loss at epoch 100 (`0.3432`), the five highest warning percentages in descending order, and the 10 requested epoch lines. Confirmed `grep -i "error"` finds the uppercase error at epoch 50. Reviewed that `awk` prints to stdout, which can be redirected to a file; shell backticks perform command substitution; regex alternatives mean OR; and `grep -c` counts matching lines rather than individual occurrences. After explanation, correctly counted two matching lines in a three-line example. Full lesson and lesson quiz remain incomplete.
+
+**Mission 4 checkpoint (2026-11-26):** Started the simulated training in the background, watched its log with `tail -f`, and confirmed `Ctrl+C` stopped the watcher while training continued. Suspended and resumed training with `fg`, `Ctrl+Z`, and `bg`. Filtered live warnings, then stopped practice runs by job number and by PID. Chose `tmux` for reconnecting to the same terminal session. Revisit `grep --line-buffered` if needed. It changes when matches are written and leaves their text intact.
 
 **How to use it:** do one mission at a time. Each mission has three parts:
 
