@@ -2,13 +2,25 @@
 
 A hands-on workbook for [the lesson](../../phases/00-setup-and-tooling/10-terminal-and-shell/docs/en.md), adapted for **Windows 11 + Git Bash**, with WSL Ubuntu for the `tmux` part.
 
-**Progress:** Mission 1 done (2026-11-24). Missions 3 and 4 done (2026-11-26). **Next:** Mission 5, starting with a prediction about what happens to a countdown after detaching from `tmux`. Mission 2 completion is not recorded here.
+**Progress:** Mission 1 done (2026-11-24). Missions 3 and 4 done (2026-11-26). Mission 5, the Mission 6 macOS walkthrough, and Missions 7–9 done (2026-11-29). The lesson quiz scored 2/3. **Review:** SSH local port forwarding. **Next lesson:** Linux for AI. The Mission 6 NVIDIA exercise is still available on Windows. Mission 2 completion is not recorded here.
 
 **Latest session:** On macOS with zsh, use `python3`. From the repository root, the exercise folder is `learning-artifacts/00-10-terminal-and-shell`. Adapt the Windows commands below for the current machine.
 
-**Mission 3 checkpoint (2026-11-26):** Completed challenges 3a–3e interactively. Learner reported 100 loss lines, 20 warnings, a 100-line `losses.txt`, the lowest loss at epoch 100 (`0.3432`), the five highest warning percentages in descending order, and the 10 requested epoch lines. Confirmed `grep -i "error"` finds the uppercase error at epoch 50. Reviewed that `awk` prints to stdout, which can be redirected to a file; shell backticks perform command substitution; regex alternatives mean OR; and `grep -c` counts matching lines rather than individual occurrences. After explanation, correctly counted two matching lines in a three-line example. Full lesson and lesson quiz remain incomplete.
+**Mission 3 checkpoint (2026-11-26):** Completed challenges 3a–3e interactively. Learner reported 100 loss lines, 20 warnings, a 100-line `losses.txt`, the lowest loss at epoch 100 (`0.3432`), the five highest warning percentages in descending order, and the 10 requested epoch lines. Confirmed `grep -i "error"` finds the uppercase error at epoch 50. Reviewed that `awk` prints to stdout, which can be redirected to a file; shell backticks perform command substitution; regex alternatives mean OR; and `grep -c` counts matching lines rather than individual occurrences. After explanation, correctly counted two matching lines in a three-line example.
 
 **Mission 4 checkpoint (2026-11-26):** Started the simulated training in the background, watched its log with `tail -f`, and confirmed `Ctrl+C` stopped the watcher while training continued. Suspended and resumed training with `fg`, `Ctrl+Z`, and `bg`. Filtered live warnings, then stopped practice runs by job number and by PID. Chose `tmux` for reconnecting to the same terminal session. Revisit `grep --line-buffered` if needed. It changes when matches are written and leaves their text intact.
+
+**Mission 5 checkpoint (2026-11-29):** Used `tmux` on macOS to create a session with three panes and watch simulated training with `tail -f`. Reported that training kept running while detached. Correctly answered that `&` alone does not guarantee a job survives closing a regular terminal.
+
+**Mission 6 checkpoint (2026-11-29):** Identified 19 GPU cores with `system_profiler` on the Apple M2 Pro Mac. Discussed the 16 GB of unified memory and how Activity Monitor’s GPU History can show activity from drawing windows. Correctly picked the utilization percentage in a sample CSV row. The live graph was explained, and the Windows `nvidia-smi` commands remain to try.
+
+**Mission 7 checkpoint (2026-11-29):** Defined `labls` in zsh, checked that a new tab did not know it, then loaded it with `source ./my_aliases.sh`. Ran `lowest train.log` and found epoch 100 at loss `0.3432`. Reviewed `$1` as the first function argument and `~/.zshrc` as the place to load shortcuts automatically. Identified `tls` for listing `tmux` sessions and `gpumem` as dependent on NVIDIA tooling.
+
+**Mission 8 checkpoint (2026-11-29):** Used `ssh -G -F ./ssh-practice.conf gpu` to preview `localhost`, user `practice`, and port `22`. Reviewed how `scp` specifies a remote destination with `host:path`. An attempted copy reached `localhost:22` and the connection was refused. Discussed SSH local port forwarding for opening a remote Jupyter service at `http://localhost:8888` in the local browser.
+
+**Mission 9 checkpoint (2026-11-29):** Compared two simulated runs on macOS. Correctly predicted that the `0.01` run would cross loss `1.0` first, then found epoch 5 for that run and epoch 48 for the `0.001` run. Compared accuracy, built a warning count over `*.log`, and checked the files using the most disk space. See [capstone commands and results](my-answers.md).
+
+**Lesson quiz (2026-11-29):** Scored 2/3. Correctly identified the benefit of reattaching to a `tmux` session and the effect of `> output.log 2>&1`. Skipped the question about using `ssh -L` to access a remote Jupyter server. Review how the local port and the remote destination fit into that command.
 
 **How to use it:** do one mission at a time. Each mission has three parts:
 
